@@ -8,7 +8,7 @@
   const TENTADA = 'gymwork-tentada';    // última versão aplicada; se ela falhou, não baixa de novo
 
   // sem esta confirmação em 10 s o plugin volta para a versão anterior; só confirma se a tela foi montada
-  if (document.getElementById('tela').children.length) Atualizador.notifyAppReady();
+  if (document.getElementById('tela').children.length) Atualizador.notifyAppReady().then(r => { versaoApp = r.bundle.version; });
 
   const abrindo = () => !!document.getElementById('abertura');
   // trocar de versão recarrega a tela: nunca no meio de um treino, da criação de plano ou de um vídeo

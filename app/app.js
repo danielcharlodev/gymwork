@@ -229,6 +229,7 @@ function anel(st, cls, nome) {
     <ul><li><b>${st.pres}/${st.plan}</b> no mês</li><li><b>${st.anoTreinos}</b> no ano</li><li><b>${st.anoFaltas}</b> faltas</li></ul>
   </div>`;
 }
+let versaoApp = ''; // preenchida por atualizar.js, só no Android
 function telaProgresso() {
   const m = calRef.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
   let cal = SEMANA.map(d => `<span class="dow">${d[0]}</span>`).join('');
@@ -258,6 +259,7 @@ function telaProgresso() {
       <a class="btn cheio" href="#criar">+ Criar novo treino</a>
       ${PLANO.custom ? '<button class="btn ghost" data-excluir>Excluir este plano</button>' : ''}
       <button class="btn ghost" data-trocar-nome>Trocar nome (${esc(state.nome)})</button>
+      ${versaoApp ? `<p class="dica">Versão ${esc(versaoApp)}</p>` : ''}
     </article>`;
 }
 
