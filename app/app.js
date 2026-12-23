@@ -10,14 +10,14 @@ const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sáb
 
 let state;
 try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
-state = Object.assign({ nome: '', plano: 'ini5', inicio: HOJE, sabadoMT: false, reg: {}, cargas: {}, videos: {}, sessao: null, planosCustom: {} }, state || {});
+state = Object.assign({ nome: '', plano: 'ppl', inicio: HOJE, sabadoMT: false, reg: {}, cargas: {}, videos: {}, sessao: null, planosCustom: {} }, state || {});
 migrarPlano(state);
 const salvar = () => localStorage.setItem(KEY, JSON.stringify(state));
 salvar();
 
 let PLANO, TREINOS, MUSC_DIA;
 function aplicarPlano() {
-  PLANO = planosDe(state)[state.plano] || PLANOS.ini5;
+  PLANO = planosDe(state)[state.plano] || PLANOS.ppl;
   TREINOS = PLANO.treinos;
   MUSC_DIA = PLANO.dias;
 }
@@ -318,7 +318,7 @@ tela.addEventListener('click', e => {
   if (el.hasAttribute('data-excluir')) {
     if (!confirm(`Excluir o plano "${PLANO.nome}"? Isso não pode ser desfeito.`)) return;
     delete state.planosCustom[state.plano];
-    state.plano = 'ini5'; state.sessao = null; salvar(); aplicarPlano(); telaProgresso();
+    state.plano = 'ppl'; state.sessao = null; salvar(); aplicarPlano(); telaProgresso();
     return;
   }
   if (el.hasAttribute('data-trocar-nome')) { state.nome = ''; salvar(); mostrarEntrada(); }

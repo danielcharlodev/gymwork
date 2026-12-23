@@ -1,6 +1,6 @@
 # GymWork
 
-App Android de treino para iniciantes: treino do dia, vídeos dos exercícios, timer de descanso, frequência e criador de planos. Feito com HTML, CSS e JavaScript puros, empacotado com Capacitor.
+App Android de treino: treino do dia, vídeos dos exercícios, timer de descanso, frequência e criador de planos. Feito com HTML, CSS e JavaScript puros, empacotado com Capacitor.
 
 ## Atualização automática
 

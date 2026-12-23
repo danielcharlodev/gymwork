@@ -1,49 +1,72 @@
 // Dados dos planos de treino: usados pelo site (main.js) e pelo app (app.js).
-// ---------- dados do plano ----------
-// treinos avançados: não viram plano, mas os exercícios entram no catálogo do criador
-const TREINOS_AVANCADO = {
-  A: {
-    nome: 'Treino A', chip: 'Musc A',
-    foco: 'Força de empurrar + quadríceps',
+// Pull / Legs / Push, da planilha Treino_simplificado.xlsx; ela só traz dias e exercícios,
+// então séries, repetições e descanso são valores padrão de hipertrofia
+const TREINOS_PPL = {
+  PULL: {
+    nome: 'Pull', chip: 'Pull', foco: 'Costas, bíceps e antebraços',
     exercicios: [
-      { id: 'agachamento-smith', nome: 'Agachamento no Smith', series: 4, reps: '5-6', descanso: '2-3 min' },
-      { id: 'supino-reto', nome: 'Supino reto com barra', series: 4, reps: '5-6', descanso: '2-3 min' },
-      { id: 'remada-curvada', nome: 'Remada curvada com barra', series: 3, reps: '8-10', descanso: '2 min' },
-      { id: 'elevacao-lateral', nome: 'Elevação lateral com halter', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'face-pull', nome: 'Face pull no cabo', series: 3, reps: '15', descanso: '60 s' },
-      { id: 'panturrilha-pe', nome: 'Panturrilha em pé', series: 3, reps: '10-12', descanso: '60 s' },
-      { id: 'prancha', nome: 'Prancha', series: 3, reps: '40 s', descanso: '45 s', opcional: true },
-    ],
-  },
-  B: {
-    nome: 'Treino B', chip: 'Musc B',
-    foco: 'Força de puxar + posterior',
-    exercicios: [
-      { id: 'terra', nome: 'Levantamento terra', series: 3, reps: '5', descanso: '3 min' },
-      { id: 'puxada-alta', nome: 'Puxada alta na frente', series: 4, reps: '8-10', descanso: '2 min' },
-      { id: 'desenvolvimento', nome: 'Desenvolvimento militar em pé', series: 4, reps: '6-8', descanso: '2 min' },
-      { id: 'afundo', nome: 'Afundo com halteres', series: 3, reps: '10/perna', descanso: '90 s' },
+      { id: 'remada-pronada', nome: 'Remada pronada', series: 3, reps: '8-12', descanso: '2 min' },
+      { id: 'puxada-alta', nome: 'Puxada alta', series: 3, reps: '8-12', descanso: '90 s' },
+      { id: 'remada-baixa', nome: 'Remada baixa no triângulo', series: 3, reps: '10-12', descanso: '90 s' },
+      { id: 'posterior-polia', nome: 'Posterior de ombro na polia', series: 3, reps: '12-15', descanso: '60 s' },
+      { id: 'rosca-inclinada', nome: 'Rosca bíceps inclinada', series: 3, reps: '10-12', descanso: '60 s' },
       { id: 'rosca-martelo', nome: 'Rosca martelo', series: 3, reps: '10-12', descanso: '60 s' },
-      { id: 'panturrilha-sentado', nome: 'Panturrilha sentado com halter', series: 3, reps: '15', descanso: '60 s' },
-      { id: 'abdominal-supra', nome: 'Abdominal supra', series: 3, reps: '10-15', descanso: '60 s' },
     ],
   },
-  C: {
-    nome: 'Treino C', chip: 'Musc C',
-    foco: 'Volume e acabamento estético',
+  LEGS: {
+    nome: 'Legs', chip: 'Legs', foco: 'Inferiores',
     exercicios: [
-      { id: 'stiff', nome: 'Stiff com barra', series: 3, reps: '8-10', descanso: '2 min' },
-      { id: 'supino-inclinado', nome: 'Supino inclinado com halteres', series: 4, reps: '8-10', descanso: '90 s' },
-      { id: 'remada-unilateral', nome: 'Remada unilateral com halter', series: 3, reps: '10/lado', descanso: '90 s' },
-      { id: 'triceps-corda', nome: 'Tríceps na polia com corda', series: 3, reps: '10-12', descanso: '60 s' },
-      { id: 'rosca-direta', nome: 'Rosca direta com barra', series: 3, reps: '8-12', descanso: '60 s' },
-      { id: 'elevacao-lateral', nome: 'Elevação lateral com halter', series: 3, reps: '15', descanso: '45 s' },
-      { id: 'encolhimento', nome: 'Encolhimento com halteres', series: 3, reps: '12', descanso: '60 s' },
-      { id: 'fazendeiro', nome: 'Caminhada do fazendeiro', series: 3, reps: '30-40 m', descanso: '90 s' },
-      { id: 'russian-twist', nome: 'Russian twist', series: 2, reps: '20', descanso: '45 s', opcional: true },
+      { id: 'agachamento-smith', nome: 'Agachamento no Smith', series: 3, reps: '8-12', descanso: '2 min' },
+      { id: 'stiff', nome: 'Stiff', series: 3, reps: '8-12', descanso: '2 min' },
+      { id: 'extensora-unilateral', nome: 'Cadeira extensora unilateral', series: 3, reps: '12/perna', descanso: '60 s' },
+      { id: 'cadeira-flexora', nome: 'Cadeira flexora', series: 3, reps: '12-15', descanso: '60 s' },
+      { id: 'cadeira-adutora', nome: 'Cadeira adutora', series: 3, reps: '12-15', descanso: '60 s' },
+      { id: 'panturrilha-maquina', nome: 'Panturrilha na máquina', series: 3, reps: '12-15', descanso: '60 s' },
+    ],
+  },
+  PUSH: {
+    nome: 'Push', chip: 'Push', foco: 'Peito, ombros e tríceps',
+    exercicios: [
+      { id: 'supino-inclinado', nome: 'Supino inclinado', series: 3, reps: '8-12', descanso: '2 min' },
+      { id: 'peck-deck', nome: 'Crucifixo na máquina', series: 3, reps: '10-12', descanso: '90 s' },
+      { id: 'crossover-alta', nome: 'Crossover na polia alta', series: 3, reps: '12-15', descanso: '60 s' },
+      { id: 'elevacao-lateral', nome: 'Elevação lateral', series: 3, reps: '12-15', descanso: '60 s' },
+      { id: 'triceps-frances', nome: 'Tríceps francês', series: 3, reps: '10-12', descanso: '60 s' },
+      { id: 'triceps-corda', nome: 'Tríceps na polia', series: 3, reps: '10-12', descanso: '60 s' },
     ],
   },
 };
+
+// só para o criador de treinos: não fazem parte de nenhum plano pronto
+const EXERCICIOS_EXTRAS = [
+  { id: 'supino-maquina', nome: 'Supino reto na máquina', series: 3, reps: '10-12', descanso: '90 s' },
+  { id: 'desenvolvimento-sentado', nome: 'Desenvolvimento com halteres sentado', series: 3, reps: '10-12', descanso: '90 s' },
+  { id: 'leg-press', nome: 'Leg press 45°', series: 3, reps: '10-12', descanso: '2 min' },
+  { id: 'cadeira-extensora', nome: 'Cadeira extensora', series: 3, reps: '12-15', descanso: '60 s' },
+  { id: 'mesa-flexora', nome: 'Mesa flexora', series: 3, reps: '12-15', descanso: '60 s' },
+  { id: 'panturrilha-pe', nome: 'Panturrilha em pé', series: 3, reps: '12-15', descanso: '60 s' },
+  { id: 'abdominal-supra', nome: 'Abdominal supra', series: 3, reps: '12-15', descanso: '60 s' },
+  { id: 'remada-unilateral', nome: 'Remada unilateral com halter', series: 3, reps: '10/lado', descanso: '90 s' },
+  { id: 'rosca-halteres', nome: 'Rosca direta com halteres', series: 2, reps: '10-12', descanso: '60 s' },
+  { id: 'agachamento-goblet', nome: 'Agachamento goblet', series: 3, reps: '10-12', descanso: '90 s' },
+  { id: 'stiff-halteres', nome: 'Stiff com halteres', series: 3, reps: '10-12', descanso: '90 s' },
+  { id: 'cadeira-abdutora', nome: 'Cadeira abdutora', series: 2, reps: '15', descanso: '60 s' },
+  { id: 'panturrilha-sentado-maquina', nome: 'Panturrilha sentado na máquina', series: 3, reps: '15', descanso: '60 s' },
+  { id: 'prancha', nome: 'Prancha', series: 3, reps: '30 s', descanso: '45 s' },
+  { id: 'crucifixo-inverso', nome: 'Crucifixo inverso na máquina', series: 3, reps: '12-15', descanso: '60 s' },
+  { id: 'supino-reto', nome: 'Supino reto com barra', series: 4, reps: '5-6', descanso: '2-3 min' },
+  { id: 'remada-curvada', nome: 'Remada curvada com barra', series: 3, reps: '8-10', descanso: '2 min' },
+  { id: 'face-pull', nome: 'Face pull no cabo', series: 3, reps: '15', descanso: '60 s' },
+  { id: 'terra', nome: 'Levantamento terra', series: 3, reps: '5', descanso: '3 min' },
+  { id: 'desenvolvimento', nome: 'Desenvolvimento militar em pé', series: 4, reps: '6-8', descanso: '2 min' },
+  { id: 'afundo', nome: 'Afundo com halteres', series: 3, reps: '10/perna', descanso: '90 s' },
+  { id: 'panturrilha-sentado', nome: 'Panturrilha sentado com halter', series: 3, reps: '15', descanso: '60 s' },
+  { id: 'rosca-direta', nome: 'Rosca direta com barra', series: 3, reps: '8-12', descanso: '60 s' },
+  { id: 'encolhimento', nome: 'Encolhimento com halteres', series: 3, reps: '12', descanso: '60 s' },
+  { id: 'fazendeiro', nome: 'Caminhada do fazendeiro', series: 3, reps: '30-40 m', descanso: '90 s' },
+  { id: 'russian-twist', nome: 'Russian twist', series: 2, reps: '20', descanso: '45 s' },
+];
+
 // vídeo padrão de cada exercício (ID do YouTube); o link colado no site tem prioridade
 const VIDEOS = {
   'agachamento-smith': 'EiZnx6a0zyw', 'supino-reto': 'EZMYCLKuGow', 'remada-curvada': 'JcaEfoMFlW8',
@@ -59,91 +82,21 @@ const VIDEOS = {
   'peck-deck': 'FzCnfD0gOXo', 'rosca-halteres': 'c__3LAiXYOk', 'agachamento-goblet': 'ge1vdJRP0UA',
   'stiff-halteres': 'cETLf4xXYCQ', 'cadeira-abdutora': '50qHGus1TZk', 'crucifixo-inverso': 'EWwR2Z-yHjQ',
   'panturrilha-sentado-maquina': 'qP9GavDpYmw',
-};
-
-// iniciante 5x: perna separada de superiores, cada músculo ~2x/semana e ~10 séries (ACSM 2026)
-const TREINOS_INICIANTE = {
-  SA: {
-    nome: 'Superior A', chip: 'Sup A', foco: 'Peito, costas e ombros',
-    exercicios: [
-      { id: 'supino-maquina', nome: 'Supino reto na máquina', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'puxada-alta', nome: 'Puxada alta na frente', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'desenvolvimento-sentado', nome: 'Desenvolvimento com halteres sentado', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'remada-baixa', nome: 'Remada baixa no cabo', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'triceps-corda', nome: 'Tríceps na polia com corda', series: 2, reps: '12-15', descanso: '60 s' },
-    ],
-  },
-  IA: {
-    nome: 'Inferior A', chip: 'Inf A', foco: 'Quadríceps, posterior de coxa e panturrilha',
-    exercicios: [
-      { id: 'leg-press', nome: 'Leg press 45°', series: 3, reps: '10-12', descanso: '2 min' },
-      { id: 'cadeira-extensora', nome: 'Cadeira extensora', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'mesa-flexora', nome: 'Mesa flexora', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'panturrilha-pe', nome: 'Panturrilha em pé', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'abdominal-supra', nome: 'Abdominal supra', series: 3, reps: '12-15', descanso: '60 s' },
-    ],
-  },
-  SB: {
-    nome: 'Superior B', chip: 'Sup B', foco: 'Peito superior, costas e braços',
-    exercicios: [
-      { id: 'supino-inclinado', nome: 'Supino inclinado com halteres', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'remada-unilateral', nome: 'Remada unilateral com halter', series: 3, reps: '10/lado', descanso: '90 s' },
-      { id: 'peck-deck', nome: 'Crucifixo na máquina (peck deck)', series: 2, reps: '12-15', descanso: '60 s' },
-      { id: 'elevacao-lateral', nome: 'Elevação lateral com halter', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'rosca-halteres', nome: 'Rosca direta com halteres', series: 2, reps: '10-12', descanso: '60 s' },
-    ],
-  },
-  IB: {
-    nome: 'Inferior B', chip: 'Inf B', foco: 'Glúteos, posterior de coxa e core',
-    exercicios: [
-      { id: 'agachamento-goblet', nome: 'Agachamento goblet', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'stiff-halteres', nome: 'Stiff com halteres', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'cadeira-abdutora', nome: 'Cadeira abdutora', series: 2, reps: '15', descanso: '60 s' },
-      { id: 'panturrilha-sentado-maquina', nome: 'Panturrilha sentado na máquina', series: 3, reps: '15', descanso: '60 s' },
-      { id: 'prancha', nome: 'Prancha', series: 3, reps: '30 s', descanso: '45 s' },
-    ],
-  },
-  OB: {
-    nome: 'Ombros e braços', chip: 'Omb/Br', foco: 'Ombros, braços e core (dia mais leve)',
-    exercicios: [
-      { id: 'elevacao-lateral', nome: 'Elevação lateral com halter', series: 3, reps: '15', descanso: '60 s' },
-      { id: 'crucifixo-inverso', nome: 'Crucifixo inverso na máquina', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'rosca-martelo', nome: 'Rosca martelo', series: 3, reps: '10-12', descanso: '60 s' },
-      { id: 'triceps-corda', nome: 'Tríceps na polia com corda', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'abdominal-supra', nome: 'Abdominal supra', series: 2, reps: '15', descanso: '60 s' },
-    ],
-  },
-};
-
-// iniciante 3x: perna separada de superiores; inferior completo num dia só
-const TREINOS_INICIANTE_3X = {
-  SA: TREINOS_INICIANTE.SA,
-  IN: {
-    nome: 'Inferior', chip: 'Inf', foco: 'Pernas completas e core',
-    exercicios: [
-      { id: 'leg-press', nome: 'Leg press 45°', series: 3, reps: '10-12', descanso: '2 min' },
-      { id: 'cadeira-extensora', nome: 'Cadeira extensora', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'mesa-flexora', nome: 'Mesa flexora', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'stiff-halteres', nome: 'Stiff com halteres', series: 3, reps: '10-12', descanso: '90 s' },
-      { id: 'panturrilha-pe', nome: 'Panturrilha em pé', series: 3, reps: '12-15', descanso: '60 s' },
-      { id: 'abdominal-supra', nome: 'Abdominal supra', series: 3, reps: '12-15', descanso: '60 s' },
-    ],
-  },
-  SB: TREINOS_INICIANTE.SB,
+  'remada-pronada': '_vO2dAnz__c', 'posterior-polia': 'Bl6YTyF48Sk', 'rosca-inclinada': 'mUEDnCGrNP4',
+  'extensora-unilateral': 'pL0DNBb_HlE', 'cadeira-flexora': 'Zss6E3VU6X0', 'cadeira-adutora': 'FvWoJW4qZQ0',
+  'panturrilha-maquina': 'opT3f__p12U', 'crossover-alta': '2U6agrK6NQ4', 'triceps-frances': 'ZFCydwcePfU',
 };
 
 // getDay(): 1 = segunda
 const PLANOS = {
-  ini5: { nome: 'Iniciante: 5x por semana', dias: { 1: 'SA', 2: 'IA', 3: 'SB', 4: 'IB', 5: 'OB' }, mt: false,
-    tag: 'Seg a Sex', rodape: 'Seg a Sex — treino<br>Sáb e Dom — descanso', treinos: TREINOS_INICIANTE },
-  ini3: { nome: 'Iniciante: 3x por semana', dias: { 1: 'SA', 3: 'IN', 5: 'SB' }, mt: false,
-    tag: 'Seg · Qua · Sex', rodape: 'Seg · Qua · Sex — treino<br>Ter · Qui — descanso ativo', treinos: TREINOS_INICIANTE_3X },
+  ppl: { nome: 'Pull, Legs e Push: 3x por semana', dias: { 1: 'PULL', 3: 'LEGS', 5: 'PUSH' }, mt: false,
+    tag: 'Seg · Qua · Sex', rodape: 'Seg · Qua · Sex — treino<br>Ter · Qui · Sáb · Dom — descanso', treinos: TREINOS_PPL },
 };
 
 // planos prontos + os criados pela pessoa (guardados no estado)
 const planosDe = st => ({ ...PLANOS, ...(st.planosCustom || {}) });
-// planos antigos (antes do GymWork) caem no 5x
-const migrarPlano = st => { if (!planosDe(st)[st.plano]) st.plano = 'ini5'; };
+// planos que não existem mais caem no atual; a sessão aberta era do treino antigo
+const migrarPlano = st => { if (!planosDe(st)[st.plano]) { st.plano = 'ppl'; st.sessao = null; } };
 
 // catálogo para o criador de treinos: todos os exercícios, sem repetir, com grupo muscular
 const GRUPO = {
@@ -156,12 +109,10 @@ const GRUPO = {
   'leg-press': 'Pernas', 'cadeira-extensora': 'Pernas', 'mesa-flexora': 'Pernas', 'agachamento-goblet': 'Pernas',
   'stiff-halteres': 'Pernas', 'cadeira-abdutora': 'Pernas', 'panturrilha-sentado-maquina': 'Pernas',
   'prancha': 'Abdômen e core', 'abdominal-supra': 'Abdômen e core', 'russian-twist': 'Abdômen e core', 'fazendeiro': 'Abdômen e core',
+  'crossover-alta': 'Peito', 'remada-pronada': 'Costas', 'posterior-polia': 'Ombros',
+  'rosca-inclinada': 'Braços', 'triceps-frances': 'Braços',
+  'extensora-unilateral': 'Pernas', 'cadeira-flexora': 'Pernas', 'cadeira-adutora': 'Pernas', 'panturrilha-maquina': 'Pernas',
 };
 const GRUPOS = ['Peito', 'Costas', 'Ombros', 'Braços', 'Pernas', 'Abdômen e core'];
-const CATALOGO = (() => {
-  const vistos = {};
-  for (const t of [TREINOS_INICIANTE, TREINOS_INICIANTE_3X, TREINOS_AVANCADO])
-    for (const tr of Object.values(t))
-      for (const e of tr.exercicios) if (!vistos[e.id]) vistos[e.id] = { ...e, opcional: false, grupo: GRUPO[e.id] || 'Outros' };
-  return Object.values(vistos);
-})();
+const CATALOGO = [...Object.values(TREINOS_PPL).flatMap(t => t.exercicios), ...EXERCICIOS_EXTRAS]
+  .map(e => ({ ...e, grupo: GRUPO[e.id] || 'Outros' }));
