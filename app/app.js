@@ -10,7 +10,7 @@ const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sáb
 
 let state;
 try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
-state = Object.assign({ nome: '', plano: 'ppl', inicio: HOJE, sabadoMT: false, reg: {}, cargas: {}, videos: {}, sessao: null, planosCustom: {} }, state || {});
+state = Object.assign({ nome: '', plano: 'ppl', inicio: HOJE, sabadoMT: false, reg: {}, cargas: {}, videos: {}, sessao: null, planosCustom: {}, ajustes: {}, recordes: {} }, state || {});
 migrarPlano(state);
 const salvar = () => localStorage.setItem(KEY, JSON.stringify(state));
 salvar();
@@ -18,7 +18,7 @@ salvar();
 let PLANO, TREINOS, MUSC_DIA;
 function aplicarPlano() {
   PLANO = planosDe(state)[state.plano] || PLANOS.ppl;
-  TREINOS = PLANO.treinos;
+  TREINOS = treinosDe(PLANO, state);
   MUSC_DIA = PLANO.dias;
 }
 aplicarPlano();
@@ -54,14 +54,10 @@ function stats(mod) {
   return { plan, pres, freq, anoTreinos, anoFaltas };
 }
 
-// "2-3 min" -> 120 s, "90 s" -> 90 s
-function segundos(txt) {
-  const m = txt.match(/(\d+)(?:-\d+)?\s*(min|s)/);
-  return m ? (m[2] === 'min' ? +m[1] * 60 : +m[1]) : 60;
-}
 // duração aproximada: ~40 s por série + descanso
 const minutos = t => Math.round(t.exercicios.reduce((s, e) => s + e.series * (40 + segundos(e.descanso)), 0) / 300) * 5;
 const thumb = id => `https://i.ytimg.com/vi/${state.videos[id] || VIDEOS[id]}/mqdefault.jpg`;
+const recordeHTML = id => { const r = recordeTxt(state, id); return r && `<small class="recorde">${esc(r)}</small>`; };
 const carga = id => state.cargas[id] ? `${state.cargas[id]} kg` : 'sem carga';
 
 // ---------- tela HOJE ----------
@@ -171,7 +167,7 @@ function telaTreinos() {
     <ul class="lista">${t.exercicios.map((e, i) => `
       <li><button class="linha" data-ex="${e.id}" data-i="${i}">
         <img src="${thumb(e.id)}" alt="" loading="lazy">
-        <span class="linha-txt"><b>${esc(e.nome)}</b><small>${e.series} × ${e.reps} · ${esc(e.descanso)}</small></span>
+        <span class="linha-txt"><b>${esc(e.nome)}</b><small>${e.series} × ${esc(e.reps)} · ${esc(e.descanso)}</small>${recordeHTML(e.id)}</span>
         <span class="linha-carga">${carga(e.id)}</span>
       </button></li>`).join('')}</ul>
     <a class="btn cheio flutua" href="#sessao/${treinoVisto}">Começar ${esc(t.nome)}</a>`;
@@ -185,12 +181,14 @@ function sessaoDe(k) {
   }
   return state.sessao;
 }
-const seriesFeitas = () => Object.values(state.sessao?.sets || {}).flat().filter(Boolean).length;
+// só conta as séries que ainda existem: a pessoa pode diminuir o número no meio do treino
+const seriesDe = e => (state.sessao?.sets[e.id] || []).slice(0, e.series);
+const seriesFeitas = () => (TREINOS[state.sessao?.treino]?.exercicios || []).flatMap(seriesDe).filter(Boolean).length;
 
 function telaSessao(k) {
   const t = TREINOS[k];
   if (!t) return (location.hash = '#hoje');
-  const ses = sessaoDe(k);
+  sessaoDe(k);
   const total = t.exercicios.reduce((s, e) => s + e.series, 0);
   const feitas = seriesFeitas();
   tela.innerHTML = `
@@ -200,15 +198,16 @@ function telaSessao(k) {
     </header>
     <div class="trilho grosso"><i class="musc" style="width:${feitas / total * 100}%"></i></div>
     <ol class="exs">${t.exercicios.map((e, i) => {
-      const sets = ses.sets[e.id] || [];
+      const sets = seriesDe(e);
       const completo = sets.filter(Boolean).length === e.series;
       return `<li class="ex${completo ? ' completo' : ''}">
         <button class="ex-video" data-ex="${e.id}" data-i="${i}" aria-label="Ver vídeo: ${esc(e.nome)}">
           <img src="${thumb(e.id)}" alt="" loading="lazy"><span>▶</span></button>
-        <div class="ex-txt">
+        <button class="ex-txt" data-ex="${e.id}">
           <b>${esc(e.nome)}</b>
-          <small>${e.series} × ${e.reps} · descanso ${esc(e.descanso)}${e.opcional ? ' · opcional' : ''}</small>
-        </div>
+          <small>${e.series} × ${esc(e.reps)} · descanso ${esc(e.descanso)}${e.opcional ? ' · opcional' : ''}</small>
+          ${recordeHTML(e.id)}<small class="ajustar">Ajustar ›</small>
+        </button>
         <label class="ex-carga"><input type="number" inputmode="decimal" min="0" step="0.5" data-carga="${e.id}"
           value="${state.cargas[e.id] ?? ''}" placeholder="—" aria-label="Carga em kg"><small>kg</small></label>
         <div class="bolhas">${Array.from({ length: e.series }, (_, s) =>
@@ -384,7 +383,15 @@ function abrirFolha(id) {
   if (!e) return;
   folhaEx = id;
   document.getElementById('folhaTitulo').textContent = e.nome;
-  document.getElementById('folhaMeta').textContent = `${e.series} séries × ${e.reps} · descanso ${e.descanso}`;
+  const meta = () => {
+    const x = exPorId(id);
+    document.getElementById('folhaMeta').textContent = `${x.series} séries × ${x.reps} · descanso ${x.descanso}`;
+  };
+  meta();
+  const alvo = document.createElement('div'); // container novo a cada abertura (o ajuste prende eventos nele)
+  document.getElementById('folhaAjuste').replaceChildren(alvo);
+  const predefinido = Object.values(PLANO.treinos).flatMap(t => t.exercicios).find(x => x.id === id);
+  montarAjuste(alvo, state, predefinido, () => { salvar(); TREINOS = treinosDe(PLANO, state); meta(); });
   document.getElementById('folhaCarga').value = state.cargas[id] ?? '';
   porVideo(false);
   folha.showModal();

@@ -98,6 +98,27 @@ const planosDe = st => ({ ...PLANOS, ...(st.planosCustom || {}) });
 // planos que não existem mais caem no atual; a sessão aberta era do treino antigo
 const migrarPlano = st => { if (!planosDe(st)[st.plano]) { st.plano = 'ppl'; st.sessao = null; } };
 
+// "2-3 min" -> 120 s, "90 s" -> 90 s
+function segundos(txt) {
+  const m = txt.match(/(\d+)(?:-\d+)?\s*(min|s)/);
+  return m ? (m[2] === 'min' ? +m[1] * 60 : +m[1]) : 60;
+}
+
+// treinos do plano com os valores da pessoa por cima; campo vazio ou inválido fica com o predefinido
+const treinosDe = (plano, st) => Object.fromEntries(Object.entries(plano.treinos).map(([k, t]) => [k, {
+  ...t, exercicios: t.exercicios.map(e => {
+    const a = st.ajustes[e.id];
+    if (!a?.on) return e;
+    const series = Math.min(10, Math.trunc(a.series)), seg = Math.min(600, Math.trunc(a.descanso));
+    return { ...e, series: series > 0 ? series : e.series, reps: a.reps || e.reps,
+      descanso: seg > 0 ? (seg % 60 ? `${seg} s` : `${seg / 60} min`) : e.descanso };
+  }),
+}]));
+const recordeTxt = (st, id) => {
+  const r = st.recordes[id];
+  return r?.kg ? `Recorde: ${r.kg.replace('.', ',')} kg${r.reps ? ` × ${r.reps}` : ''}` : '';
+};
+
 // catálogo para o criador de treinos: todos os exercícios, sem repetir, com grupo muscular
 const GRUPO = {
   'supino-reto': 'Peito', 'supino-inclinado': 'Peito', 'supino-maquina': 'Peito', 'peck-deck': 'Peito',

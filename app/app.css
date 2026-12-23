@@ -289,3 +289,9 @@ dialog.folha::backdrop { background: rgba(0, 0, 0, .65); }
 .entrada-caixa .btn { min-height: 54px; margin-top: 6px; }
 .link { color: var(--osso-2); text-decoration: underline; font-size: .95rem; padding: 8px; justify-self: center; }
 .ajustes .btn { width: 100%; }
+
+/* ---------- recorde e ajuste na lista ---------- */
+.ex-txt { text-align: left; }
+.ex-txt small, .linha-txt small { display: block; }
+.ex-txt .recorde, .linha-txt .recorde { color: var(--ouro); }
+.ex-txt .ajustar { color: var(--osso); text-decoration: underline; text-underline-offset: 3px; margin-top: 3px; }

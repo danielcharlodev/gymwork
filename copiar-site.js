@@ -7,7 +7,7 @@ const pasta = nome => path.join(__dirname, nome);
 const site = pasta('../treino-charlo');
 if (fs.existsSync(site)) {
   fs.mkdirSync(pasta('compartilhado'), { recursive: true });
-  for (const f of ['dados.js', 'criador.js']) fs.copyFileSync(path.join(site, f), path.join(pasta('compartilhado'), f));
+  for (const f of ['dados.js', 'criador.js', 'ajuste.js']) fs.copyFileSync(path.join(site, f), path.join(pasta('compartilhado'), f));
 }
 
 fs.rmSync(pasta('www'), { recursive: true, force: true });
