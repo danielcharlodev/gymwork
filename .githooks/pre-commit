@@ -1,0 +1,3 @@
+#!/bin/sh
+# traz a versão atual dos dados do site (../treino-charlo) para dentro do commit
+node copiar-site.js && git add compartilhado

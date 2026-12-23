@@ -1,0 +1,30 @@
+# Todo push em main que mexe no app publica um pacote novo; os celulares baixam ao abrir o GymWork.
+name: Publicar atualização
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'compartilhado/**', 'copiar-site.js', '.github/workflows/publicar.yml']
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Montar pacote
+        run: |
+          for f in app/*.js compartilhado/*.js; do node --check "$f"; done
+          node copiar-site.js
+          (cd www && zip -r ../gymwork.zip .)
+          jq -n --arg v "$VERSAO" --arg c "$(sha256sum gymwork.zip | cut -d' ' -f1)" \
+            --arg u "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSAO/gymwork.zip" \
+            '{version: $v, url: $u, checksum: $c}' > versao.json
+        env:
+          VERSAO: 1.1.${{ github.run_number }}
+      - name: Publicar
+        run: gh release create "v$VERSAO" gymwork.zip versao.json --latest --target "$GITHUB_SHA" --title "GymWork $VERSAO" --notes "$MENSAGEM"
+        env:
+          VERSAO: 1.1.${{ github.run_number }}
+          GH_TOKEN: ${{ github.token }}
+          MENSAGEM: ${{ github.event.head_commit.message }}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0e0d">
+  <title>GymWork</title>
+  <meta name="description" content="GymWork: treino do dia, exercícios com vídeo, frequência e criador de treinos.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- abertura: logo GymWork -->
+  <div class="abertura" id="abertura" aria-hidden="true">
+    <img src="logo.png" alt="">
+    <p><span>G</span><span>y</span><span>m</span><b><span>W</span><span>o</span><span>r</span><span>k</span></b></p>
+  </div>
+
+  <!-- cadastro / login: só o nome -->
+  <section class="entrada" id="entrada" hidden aria-labelledby="entradaTitulo">
+    <form class="entrada-caixa" id="entradaForm">
+      <img src="logo.png" alt="" width="84" height="84">
+      <h1 id="entradaTitulo">Bem-vindo ao GymWork</h1>
+      <p id="entradaTexto">Para começar, como você se chama?</p>
+      <label id="entradaCampo">Seu nome<input id="entradaNome" maxlength="30" autocomplete="given-name" enterkeyhint="go"></label>
+      <button class="btn cheio" type="submit" id="entradaBtn">Começar</button>
+      <button class="link" type="button" id="entradaTrocar" hidden>Não é você? Trocar nome</button>
+    </form>
+  </section>
+
+  <main id="tela" aria-live="polite"></main>
+
+  <!-- timer de descanso: aparece ao marcar uma série -->
+  <div class="descanso" id="descanso" hidden>
+    <div class="descanso-barra"><i id="descansoFill"></i></div>
+    <span>Descanso</span>
+    <b id="descansoTempo">0:00</b>
+    <button id="descansoMais" aria-label="Mais 15 segundos">+15</button>
+    <button id="descansoPular">Pular</button>
+  </div>
+
+  <nav class="abas" id="abas" aria-label="Navegação">
+    <a href="#hoje" data-aba="hoje"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Hoje</a>
+    <a href="#treinos" data-aba="treinos"><svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zM19 10h2v4h-2zM6 7h3v10H6zM15 7h3v10h-3zM9 11h6v2H9z"/></svg>Treinos</a>
+    <a href="#progresso" data-aba="progresso"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zM10.5 20V4h3v16zM17 20v-7h3v7z"/></svg>Progresso</a>
+  </nav>
+
+  <dialog class="folha" id="folha" aria-labelledby="folhaTitulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <div class="folha-video" id="folhaVideo"></div>
+    <div class="folha-corpo">
+      <h2 id="folhaTitulo"></h2>
+      <p class="folha-meta" id="folhaMeta"></p>
+      <label class="campo">Carga (kg)
+        <input type="number" inputmode="decimal" min="0" step="0.5" id="folhaCarga" placeholder="—">
+      </label>
+      <div class="folha-acoes">
+        <button class="btn" id="folhaSom">Ouvir com som</button>
+        <button class="btn ghost" id="folhaFechar">Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="dados.js"></script>
+  <script src="criador.js"></script>
+  <script src="app.js"></script>
+  <script src="atualizar.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "appId": "com.charlo.treino",
+  "appName": "GymWork",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": "off",
+      "statsUrl": ""
+    }
+  },
+  "backgroundColor": "#0f0e0d"
+}
